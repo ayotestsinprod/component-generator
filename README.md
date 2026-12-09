@@ -1,10 +1,10 @@
 # Component Generator
 
-A portable skill for designing and building reusable React components on a shadcn foundation. Bring a workflow and a coding agent: get a component that uses the project's existing primitives, deliberate disclosure, semantic colour and purposeful motion.
+A portable skill for designing and building reusable React components on a shadcn and AI Elements foundation. Bring a workflow and a coding agent: get a component that uses the project's existing primitives, deliberate disclosure, semantic colour and purposeful motion.
 
 The skill handles the design decisions between “make this workflow” and “write the JSX”: discover the actual task, map states, choose a composition, reuse verified primitives, implement behaviour, apply motion, and review the result.
 
-**Version 0.1.0.** This is a skill package, not a hosted app or a new component library. The terminal helper prepares prompts and installs files; your chosen coding agent performs generation. No playground frontend, shared API key or provider SDK is required. A browser is still needed to inspect rendered references and visually verify the output.
+**Version 0.2.0.** This is a skill package, not a hosted app or a new component library. The terminal helper prepares prompts and installs files; your chosen coding agent performs generation. No playground frontend, shared API key or provider SDK is required. A browser is still needed to inspect rendered references and visually verify the output.
 
 ## Install with one command
 
@@ -28,11 +28,25 @@ The [skills installer](https://github.com/vercel-labs/skills) downloads the skil
 
 See [tool setup](docs/tool-setup.md) for agent-specific details, or the [CLI walkthrough](docs/cli-workflow.md) for the optional brief helper and manual workflow. This repository is the skill source; `skills` is the npm-distributed installer. No separate npm publication of this repository is required for this command.
 
+## Motion companion — Emil Kowalski
+
+For motion and design-engineering guidance, install **[Emil Kowalski’s Skills for Designers and Engineers](https://github.com/emilkowalski/skills)** separately:
+
+```sh
+npx skills@latest add emilkowalski/skills
+```
+
+Choose the applicable skills (for example `animate`, `choreograph` and `review-animations`). Our skill discovers the installed companion when motion work calls for it. It does not install it automatically or contain copies of Emil's source. Without it, ordinary component work continues using the host's existing transitions, with the missing companion reported. See [motion integration](skills/shadcn-interaction-design/references/motion.md).
+
+## Find references by task
+
+The [reference guide](skills/shadcn-interaction-design/references/reference-guide.md) starts from search, forms, data, editing, navigation, monitoring and other user tasks. shadcn and AI Elements supply the foundation; a [directory of 30 external libraries](skills/shadcn-interaction-design/references/library-directory.md) broadens the examples without prescribing one visual language. Retrieval status and source-access limits are explicit. These references are not installed dependencies or visual-quality benchmarks.
+
 ## What goes in a brief?
 
 Describe who is acting, the decision they make, the data they see, what an action commits, and what can go wrong. Add a reference URL if useful, plus existing project constraints. You do not need to prescribe every card or animation. The agent should ask about consequential gaps and make routine visual decisions itself.
 
-Try the [evidence resolver](examples/evidence-resolver.md), [delivery route review](examples/delivery-routes.md), or [decision inbox](examples/decision-inbox.md). These are synthetic briefs, not customer data or claimed benchmark results.
+Earlier illustrative briefs: the [evidence resolver](examples/evidence-resolver.md), [delivery route review](examples/delivery-routes.md), or [decision inbox](examples/decision-inbox.md). These are synthetic briefs, not customer data or claimed benchmark results. For broader evaluation, use the unrelated tasks in the [evaluation guide](skills/shadcn-interaction-design/references/evaluation.md).
 
 ## How it works
 
@@ -41,7 +55,7 @@ Try the [evidence resolver](examples/evidence-resolver.md), [delivery route revi
 3. Inspect supplied references using the host's browser, recording what was actually seen.
 4. Choose a composition that exposes the user's decision without turning every component into a dashboard.
 5. Implement with existing primitives; custom layout and domain graphics remain legitimate.
-6. Apply the bundled Emil Kowalski motion guidance and verify behaviour, keyboard use, reduced motion and responsive states.
+6. Use the separately installed Emil Kowalski companion for relevant motion work; verify behaviour, keyboard use, reduced motion and responsive states.
 
 [SKILL.md](skills/shadcn-interaction-design/SKILL.md) is the entry point. References load as needed. Optional `agents/openai.yaml` supplies OpenAI UI metadata; other hosts can ignore it.
 
@@ -60,4 +74,4 @@ npm test
 npm run check
 ```
 
-See [contributing](CONTRIBUTING.md) and [validation notes](docs/validation.md). Original material is MIT licensed. The vendored Emil Kowalski guidance retains its own MIT notice, pinned revision and file hashes; see [third-party notices](THIRD_PARTY_NOTICES.md). This project is independent of shadcn, AffectUI, Emil Kowalski and model providers.
+See [contributing](CONTRIBUTING.md) and [validation notes](docs/validation.md). Original material is MIT licensed. Emil’s separately distributed skills remain his work; see [third-party notices](THIRD_PARTY_NOTICES.md). This project is independent of shadcn, AffectUI, Emil Kowalski and model providers.

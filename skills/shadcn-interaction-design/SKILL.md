@@ -1,74 +1,42 @@
 ---
 name: shadcn-interaction-design
-description: Design and implement reusable React components or composed blocks on a shadcn foundation, especially stateful AI workflows. Use for prompt-to-component work, interaction redesign, or requests for consistent shadcn design quality. Complements shadcn API guidance; does not turn a component request into a full application.
+description: Design and implement reusable React components and composed blocks using shadcn and AI Elements. Use for workflow-to-component design, reference-informed composition, and interaction redesign; preserve the receiving project's foundation and requested scope.
 ---
 
 # shadcn interaction design
 
-Make a reusable interaction that belongs in its host product. Start with the user's decision and the states they need to understand. A familiar-looking card is not sufficient.
+Translate a person's task into a useful interaction. Explore the available component vocabulary before deciding the shape. The contribution of this skill is workflow understanding, composition and evaluation; upstream libraries remain the authority for their APIs and behaviour.
 
-## Establish the foundation
+## Understand the task and the receiving project
 
-Inspect the host's `components.json`, package manifest, installed `components/ui`, font assets, tokens and nearby components. Reuse its base library and theme. If absent, choose one supported shadcn foundation and state that choice; do not silently replace the host's stack. Read [foundation.md](references/foundation.md) for sourcing and composition. Use the official shadcn skill when available for CLI/API work; this skill supplies the design decisions it does not settle.
+Establish the requested unit (component, block or screen), who uses it, what they do, the data relationships, and what a successful action changes. Use [workflow-discovery.md](references/workflow-discovery.md) for consequential unknowns. A complete brief needs no interview. Do not invent an approval, conflict or agent sequence for a task that has none.
 
-## Discover primitives before implementation
+Inspect the project's components.json, dependencies, components/ui, theme, typography and nearby work. Use [foundation.md](references/foundation.md): shadcn is the primary component foundation; AI Elements is the first reference for agentic compositions; Base UI or Radix behaviour follows the host's actual choice. Preserve an existing compatible setup. Do not install an AI runtime for a static demonstration.
 
-Before writing component markup or CSS, read [primitive-reuse.md](references/primitive-reuse.md). Map each standard surface, control and disclosure to an installed component or a matching official registry item. Inspect its actual exports, anatomy and a usage example; links or remembered APIs are not discovery evidence.
+## Discover relevant references and components
 
-Missing locally does not mean unavailable. Add the matching official component and its dependencies within the authorized project scope before composing it. Preserve the host's shadcn style and Base UI or Radix foundation; do not replace the foundation merely because current documentation defaults to another variant. If installation or lookup is unavailable, report the concrete limitation and choose a supported composition only when it still meets the workflow. Never silently replace a missing standard primitive with a lookalike.
+Read [reference-guide.md](references/reference-guide.md) when selecting examples. It routes by user task rather than industry. Start with the relevant official pattern; consult a small number of external examples only when they address a design question. The [library directory](references/library-directory.md) is optional exploration, not a required reading list or an approved dependency list.
 
-Use existing primitives for standard surfaces and behaviour. Custom markup and CSS are for domain graphics, layout, data and interaction orchestration that the library does not supply. Preserve primitive anatomy, variants, tokens, responsive defaults and accessibility behaviour. Any exception or style override must identify the specific workflow requirement and why existing composition is insufficient. Record source provenance and local changes.
+For a supplied URL, use [public-web.md](references/public-web.md). Distinguish retrieved documentation, observed rendered states and accessible source. Do not claim visual inspection from HTML text. A library supporting the shadcn CLI does not necessarily share the host's primitive foundation or theme.
 
-## Write a short design contract before implementation
+Use [primitive-reuse.md](references/primitive-reuse.md) to discover existing controls and compositions. Verify actual APIs before using them. Search broadly enough to find a table, command menu, editor, calendar, tree or queue when appropriate; do not default to cards and dialogs. Custom layout, domain graphics and new compositions remain legitimate.
 
-Keep this with the test case or implementation notes, not inside the product UI:
+## Choose the composition
 
-- **Unit:** component, composed block, or screen; what fits inside it and what belongs to its host.
-- **Decision:** what the person must understand or choose.
-- **State sequence:** idle → work → exception → choice → result, adapted to the actual workflow. Name state-changing events and persistence boundaries.
-- **Disclosure:** what is visible at rest, on focus/hover, on click, and only during a consequential action.
-- **Composition:** UI role → primitive and subcomponents → verified source/import → installed or needed dependency; identify domain-specific code, justified exceptions, token/font source and target container constraints.
-- **Colour and identity:** roles for accent/status colours, light/dark tokens, known tool identities and sourced logo availability; keep status separate from brand identity.
-- **Motion:** event → animated element → purpose → timing → interruption and reduced-motion behaviour; distinguish product events from demo playback.
-- **Acceptance:** observable behaviour plus visual checks; identify subjective judgments separately.
+Use [composition.md](references/composition.md) and [patterns.md](references/patterns.md) to choose an arrangement from the task's relationships, volume and interaction frequency. For an ambiguous layout, compare plausible alternatives. Do not require multiple designs for an obvious small change.
 
-Read [workflow-discovery.md](references/workflow-discovery.md) before clarification. Ask only about consequential unknowns, with no fixed question quota. Clarify independent items versus dependent steps, what a human action commits, and how freeform input changes the result when these are ambiguous. Infer supplied facts and own routine visual decisions; do not make the user do the design work.
+Keep a proportionate design note outside the product UI: task and scope; important states and commitment; chosen arrangement and disclosure; relevant primitive/source mapping; reference evidence and limitations; checks to perform. Record consequential decisions, not an exhaustive compliance form. Existing project notes may serve this purpose.
 
-## Inspect public references
+Keep the host's tokens and visual language. Apply [colour-and-identity.md](references/colour-and-identity.md) where state or tool identity matters. Typography, density and surface choices should fit the host and task, not a universal pixel recipe. Details may stay visible when comparison or repeated use warrants them; progressive disclosure is a tool, not a rule to hide everything.
 
-When a prompt includes a reference URL, follow [public-web.md](references/public-web.md). Use the host’s browser to inspect the rendered demo and meaningful states, and web tools for supporting documentation. Record the evidence and access limitations. There is no vendor allowlist in this skill; browser capabilities come from its host.
+## Implement behaviour, then motion
 
-## Choose the visual composition
+Implement the real states and actions first, with reusable props/data separate from demo fixtures. Preserve keyboard operation, focus, truthful feedback and theme behaviour. Do not mistake a source timestamp for authority, a draft for a sent message, or a proposal for an applied change.
 
-Read [composition.md](references/composition.md) before choosing a layout. Identify entities and relationships, consider two arrangements, and record the chosen hierarchy, durable artifacts, disclosure and responsive structure in the contract. Translate references only from evidence actually retrieved or observed. A bounded component need not be one enclosing card.
+Follow [motion.md](references/motion.md) for the separately installed **Emil Kowalski — Skills for Designers and Engineers** companion. Discover and read its relevant installed skill when available; do not claim that this repository contains his guidance or silently install it. Preserve existing primitive transitions. Missing companion guidance does not block ordinary component work: report the limitation and use the host's documented behaviour. Add custom motion only when it serves the task and can be checked.
 
-## Design the sequence, then compose
+## Evaluate the result
 
-Read [patterns.md](references/patterns.md) for stateful AI interactions.
+Use [evaluation.md](references/evaluation.md) proportionately: inspect representative states, meaningful user input, keyboard/focus, narrow layouts and applicable reduced-motion behaviour. Check actual primitive usage and custom changes; importing a component is not proof that its behaviour is preserved. State what was run and what remains untested. Passing packaging checks is not evidence of visual quality.
 
-Read [colour-and-identity.md](references/colour-and-identity.md) when distinguishing workflow states, sources or named tools. Show information where it is acted upon. Keep a compact resting state by deferring details, not by making essential text tiny. Prefer the host's 14px control/body scale and 12px secondary metadata; adjust only with evidence from the reference and readability checks. Use host spacing/radius tokens, a single font family, and a restrained set of weights. Do not invent a new visual language per component.
-
-For a component request, omit page headings, navigation, dashboard metrics, explanation panels and installation UI from the component itself. A documentation page can surround it. A block can legitimately compose several small components; do not force every workflow into one tiny card.
-
-Choose one disclosure surface per intent:
-- Tooltip: short, nonessential label; never the sole carrier of evidence or required actions.
-- Popover: local evidence or a small decision attached to the triggering field.
-- Dropdown menu: a compact list of commands; use its keyboard semantics.
-- Dialog: longer writing, multi-field input, or an override that needs acknowledgement.
-- Sheet/persistent panel: sustained comparison or cross-item work, when justified by the task.
-
-Keep inspection separate from commitment. Use hover/focus to illuminate relationships, click to inspect, and an explicit action to commit. A resolution must change the state; an override must not become a green success. A later source is not automatically authoritative.
-
-Before the first delivery, follow [motion.md](references/motion.md): first establish the working shadcn structure and behaviour, then apply the bundled Emil Kowalski animation guidance and review standards. Deliver the resulting component with justified motion already included; do not require the user to ask for an animation revision. Preserve existing primitive transitions. Keep the frequency/purpose gate: an instant update is correct when motion would hinder the task. The adapter explains host constraints, workflow truth, reduced motion and the difference between self-review and visual verification.
-
-## Implement and evaluate
-
-Before the first delivery, simulate a normal action, changed user input, an exception, and undo/reset against the contract. Resolve discrepancies without waiting for user feedback. Review the narrow and dark presentation, including portals, layout density and motion. This is self-review, not a claim of independent visual testing or a numerical quality score.
-
-Audit for reinvention before delivery: verify that the mapped primitives are actually used, remove hand-built substitutes, and review custom styles for overrides of primitive surfaces. Follow the linting boundary in [primitive-reuse.md](references/primitive-reuse.md); passing a heuristic is not proof of visual fidelity. For prompt-to-component products, keep the model catalogue, compiler allowlist, preview exports and generated CSS coverage synchronized. Do not claim runtime enforcement when only prompt instructions exist.
-
-Keep reusable data/props separate from demo fixtures. Preserve source/decision provenance where relevant. Use semantic theme tokens, including portaled surfaces; test the host's dark mode rather than hardcoding white overlays. Use one primitive family consistently and keep its focus, dismissal and collision-handling behaviour.
-
-When improving an existing design, preserve a runnable baseline and compare the same fixture and states in the same container. Read [evaluation.md](references/evaluation.md). Inspect at least the resting, exception and resolution surfaces, plus keyboard dismissal and a narrow viewport. Test the state transitions that could misrepresent a user's decision. Do not write tests that merely assert your chosen CSS classes.
-
-Report what changed, the checks actually performed, and what remains subjective or untested. One improved example is a case study, not evidence of general repeatability. Never label self-review as independent evaluation or invent a numerical quality score.
+The [case studies](references/case-studies.md) are optional historical examples, not templates for every output. For claims of repeatability, use unrelated tasks and independent review rather than reusing only the examples that shaped this skill.

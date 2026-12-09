@@ -31,3 +31,7 @@ An API does not automatically discover local skills or execute instructions as t
 ## Reference browsing
 
 Connect a browser integration supported by your host that can open public URLs, return screenshots, click controls and inspect changed states. Test it on a harmless public demo before expecting reference fidelity. Search or HTML fetch alone cannot verify layout, interaction or motion. If unavailable, the agent must say so and distinguish its interpretation from observed evidence. The skill does not bypass host permissions or inaccessible pages.
+
+## Separate motion companion
+
+Run `npx skills@latest add emilkowalski/skills` in the intended project and select your agent and relevant skills. This is Emil Kowalski's own distribution. Refresh the agent's inventory if needed; do not assume a GitHub link loads the skill. Our motion adapter discovers available installed skills, including host namespaces. If missing, it reports the limitation and continues with the host's existing transitions.

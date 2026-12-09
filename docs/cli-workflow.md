@@ -27,7 +27,7 @@ This reads only the named brief and checks the target has a package.json. It pri
 
 Open your preferred authenticated coding agent in the app directory and ask it to read `/tmp/component-brief.txt` and complete the task. An interactive session lets it ask meaningful follow-up questions. Use that agent's documented noninteractive mode only when the brief is sufficiently complete; this package does not launch agents or disable their approvals.
 
-Expect a component, a demo fixture/preview entry in the host project, a short design contract and actual validation results. The contract should map UI roles to installed imports, record source authority rules, and explain disclosure and motion. It should not appear as explanation text inside the component.
+Expect a component, a demo fixture/preview entry in the host project, proportionate design notes and actual validation results. Install the separately attributed Emil companion if you want its motion guidance; see the README. The contract should map UI roles to installed imports, record source authority rules, and explain disclosure and motion. It should not appear as explanation text inside the component.
 
 ## 4. Preview and compare
 

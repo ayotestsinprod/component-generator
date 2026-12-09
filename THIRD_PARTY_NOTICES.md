@@ -1,11 +1,13 @@
-# Third-party notices
+# Attribution and external references
 
-## Emil Kowalski skills
+## Emil Kowalski — Skills for Designers and Engineers
 
-The unmodified files under `skills/shadcn-interaction-design/references/emil/skills/` come from https://github.com/emilkowalski/skills at commit `fba220cc17cf5699e925e6b7eac006c36eed0d00`.
+Motion and design-engineering guidance is provided by **[Emil Kowalski's independently maintained skills](https://github.com/emilkowalski/skills)**. Install them directly from his repository. We do not claim authorship or endorsement.
 
-They are distributed under the included [MIT license](skills/shadcn-interaction-design/references/emil/LICENSE). The [provenance manifest](skills/shadcn-interaction-design/references/emil/provenance.json) records per-file SHA-256 hashes. The repository check verifies them. Integration guidance in `references/motion.md` is separate from these upstream files.
+As of v0.2.0, no Emil skill source is included in this package. Our `references/motion.md` explains when and how to use a separately installed companion; it is our adapter, not a renamed version of his work. The companion remains governed by its upstream license and distribution terms.
 
-## Other references
+Earlier v0.1 commits contained an attributed MIT-licensed snapshot, with its license and provenance. Those historical notices remain in Git history; we have not rewritten that history.
 
-shadcn, Base UI, Radix and AffectUI are referenced as foundations or design inspiration. Their component code and paid assets are not bundled here. Components added to a receiving project retain their own licenses. No affiliation or endorsement is implied.
+## Foundations and inspiration
+
+shadcn, AI Elements and the receiving project's primitive foundation supply component/API authority. The external reference directory links to work by its respective creators. No component code, paid assets or proprietary teaching material from those libraries is included here. Check the license of any source added to a receiving project. A public demo or shadcn CLI endpoint does not establish a blanket reuse license or endorsement.

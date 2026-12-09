@@ -6,4 +6,6 @@ Preserve host neutrality: no private paths, credentials, playground-specific imp
 
 Run `npm test` and `npm run check`. For changes to design guidance, run representative briefs in an isolated receiving project and record the host, model, dependency versions, inspected states and limitations. Do not treat packaging tests as design-quality evaluation.
 
-Keep vendored upstream files unmodified. To update them, retrieve a pinned upstream revision, preserve its license, update provenance hashes and review behavioural differences. Changes to adapters belong outside the upstream folder.
+Keep third-party skills external. Link to the author's repository and document integration separately. Do not copy their skill sources into this package. Record the installed companion version when running a reproducibility evaluation.
+
+Maintain reference entries with a source URL, retrieval status and task relevance. Text retrieval is not visual verification. Retain inaccessible user-supplied links as unverified rather than inventing capabilities. Keep catalogue descriptions concise and recheck source/license details before implementation.

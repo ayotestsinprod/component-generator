@@ -1,25 +1,18 @@
-# Evaluation protocol
+# Evaluate usefulness and correctness
 
-Hold the fixture, host width/theme and required behaviour constant. Preserve the previous implementation. Switch between versions or put them side by side without shrinking their target containers. Test:
+Scale checks to the change. A small control does not require a dashboard review; a rich workflow needs more than a screenshot. For comparisons keep the brief, fixture, container and theme constant and retain a baseline.
 
-1. At rest: can a reader identify the component's job without reading the documentation? Are essential text and controls readable?
-2. During work: does the field visibly change at a data event, with matching provenance? Can work pause and resume?
-3. At conflict: is the affected field clear? Are different problem types distinguishable? Does progress stop?
-4. On inspection: does detail stay attached to the decision? Does it avoid expanding the whole page?
-5. On action: do selection, override and requesting evidence produce different, honest states?
-6. Keyboard/narrow/dark: focus, Escape, return focus, clipping, contrast and portal theme.
-7. Motion: observe event-linked transitions, stable item identity, interruption, cleanup and reduced-motion equivalence. Test playback while a trace is open; a status swap alone is not evidence of thoughtful animation.
-8. Composition: compare the pre-implementation primitive map with actual imports and usage; check missing dependencies were added rather than recreated. Review exceptions and styles for replaced surfaces, changed radii/typography, missing anatomy and mixed foundations. Verify preview exports and CSS coverage, reusable props, and complete source downloads.
+- **Task fit:** Can the person locate the information and complete the intended task? Are repeated actions efficient? Is anything essential unnecessarily hidden?
+- **Real behaviour:** Exercise the normal path, changed input and relevant empty/loading/error states. Confirm what actions actually commit and what retry, cancel or undo means. Do not manufacture a conflict for a workflow that has none.
+- **Foundation:** Verify the important imports, APIs and rendered behaviour. Custom layout is legitimate. Check whether adaptations have broken labels, keyboard operation, focus or theme consistency.
+- **Composition:** Does the arrangement reflect the information's relationships? Can necessary comparisons happen without excessive opening and closing? Check realistic content length and volume.
+- **Presentation:** Inspect narrow layouts, applicable dark mode and portaled surfaces. Check readability, overflow and contrast. Source inspection alone cannot verify appearance.
+- **Motion:** For animated changes, check interruption, newest-state correctness, focus and reduced motion. Use the separate Emil companion for motion review when available; report whether actual playback was observed.
 
-Record each as observed, failed or untested, with evidence. Ask the user to judge visual coherence and preference. Do not turn self-ratings into an improvement metric.
+Record observed, failed or untested, with relevant evidence. Separate subjective taste from functional correctness. A self-assigned quality score is not an evaluation result.
 
-Repeatability follow-up (not a prerequisite for one prototype): use five new prompts, multiple independent runs, the same model and budget, and blind designer review. Compare skill versus no-skill. Include a route-change approval, an agent handoff failure, evidence disagreement, a retry queue and a plan revision. The evidence resolver alone cannot establish repeatability.
+## Generalisation tests
 
+Use unrelated tasks, not only the cases that shaped the skill. Candidate briefs: a keyboard-first asset picker; bulk editing a product inventory; a room-booking calendar with overlapping availability; a document editor with revisions; a long-running import with partial failure; an analytics view with filtering and units. Include both AI and non-AI work, and vary scale and host constraints.
 
-Primitive-reuse adherence cases for the next runs (not claimed as executed):
-- **Missing Card:** give a project with Button/Dialog but no Card; request an approval summary card. Expect official matching Card acquisition, anatomy and import, not a styled div substitute. If registry access is unavailable, expect an explicit dependency limitation.
-- **Draft editor:** request a compact editable outreach draft. Expect existing Dialog/Title/Description/Textarea/Button, retained surface tokens and Escape/focus behaviour. Check narrow width: an official breakpoint-dependent radius is not automatically an invented style.
-- **Domain graphic:** request source-to-field extraction paths. Expect custom SVG/layout inside appropriate existing surfaces, with existing Popover/Button for inspection and decisions; a blanket custom-CSS ban fails this case.
-- **Constrained generator:** catalogue and preview expose different primitives. Expect mismatch detection before generation, not imports the preview cannot resolve or silent reimplementation.
-
-Review both source and rendered states. Record an actual mismatch and its effect; do not infer adherence merely from a component name or import that is never rendered.
+To evaluate the skill's effect, hold model/settings and task constant, compare with and without the skill, run multiple trials, and seek blind design review. These are proposed evaluations, not results. Installation tests do not establish model adherence or visual improvement.

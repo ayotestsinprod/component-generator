@@ -2,7 +2,6 @@
 import { readFile, readdir, mkdir, cp, access } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skill = join(root, 'skills/shadcn-interaction-design');
 const [command, ...args] = process.argv.slice(2);
@@ -22,7 +21,7 @@ try {
 
   install <skills-directory>   Copy the complete skill; never overwrite
   prompt <brief.md> <project>  Print a prompt for your coding agent
-  check                       Verify bundled links and upstream hashes
+  check                       Verify packaged Markdown links
 
 This helper does not call a model, read credentials, or fetch URLs.
 Run the printed prompt in your authenticated coding agent.`);
@@ -46,20 +45,15 @@ ${brief}
 
 Inspect the actual host primitives before implementing. Ask only consequential unanswered questions. Keep a brief design contract, implement the component and a runnable demo in this project, then perform the motion pass and relevant checks. Report files changed, how to preview, checks performed, and any missing browser capabilities. Do not claim visual verification without observing the rendered result.`);
   } else if (command === 'check' && args.length === 0) {
-    const provenance = JSON.parse(await readFile(join(skill, 'references/emil/provenance.json'), 'utf8'));
-    for (const [path, expected] of Object.entries(provenance.files)) {
-      const data = await readFile(join(skill, 'references/emil', path));
-      if (createHash('sha256').update(data).digest('hex') !== expected) throw new Error(`Upstream hash mismatch: ${path}`);
-    }
     for (const path of await walk(skill)) {
-      if (!path.endsWith('.md') || path.includes('/emil/')) continue;
+      if (!path.endsWith('.md')) continue;
       const text = await readFile(path, 'utf8');
       for (const match of text.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
         const target = match[1].split('#')[0];
         if (target && !/^[a-z]+:/i.test(target)) await access(resolve(dirname(path), target));
       }
     }
-    console.log('Skill links and 8 upstream file hashes verified.');
+    console.log('Packaged skill Markdown links verified. External URLs and companion installs are not checked.');
   } else throw new Error('Invalid arguments. Run with --help.');
 } catch (error) {
   console.error(`component-generator: ${error.message}`);
