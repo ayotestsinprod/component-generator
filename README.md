@@ -4,7 +4,7 @@ A portable skill for designing and building reusable React components on a shadc
 
 The skill handles the design decisions between “make this workflow” and “write the JSX”: discover the actual task, map states, choose a composition, reuse verified primitives, implement behaviour, apply motion, and review the result.
 
-**Version 0.2.0.** This is a skill package, not a hosted app or a new component library. The terminal helper prepares prompts and installs files; your chosen coding agent performs generation. No playground frontend, shared API key or provider SDK is required. A browser is still needed to inspect rendered references and visually verify the output.
+**Version 0.3.0.** This is a skill package, not a hosted app or a new component library. The terminal helper prepares prompts and installs files; your chosen coding agent performs generation. No playground frontend, shared API key or provider SDK is required. A browser is still needed to inspect rendered references and visually verify the output.
 
 ## Install with one command
 
@@ -37,6 +37,14 @@ npx skills@latest add emilkowalski/skills
 ```
 
 Choose the applicable skills (for example `animate`, `choreograph` and `review-animations`). Our skill discovers the installed companion when motion work calls for it. It does not install it automatically or contain copies of Emil's source. Without it, ordinary component work continues using the host's existing transitions, with the missing companion reported. See [motion integration](skills/shadcn-interaction-design/references/motion.md).
+
+## Design enrichment and vocabulary
+
+Before code, follow **brief → understand → retrieve patterns → choose one design → check components → generate → verify**. The [enrichment guide](skills/shadcn-interaction-design/references/design-enrichment.md) turns intent into an explicit approach without asking users to know design terminology.
+
+The [25-entry design vocabulary](skills/shadcn-interaction-design/references/design-vocabulary.md) includes definitions, when to use and avoid each pattern, variants, meaningful alternatives, interaction, motion, component mappings and sources. Its [JSON version](skills/shadcn-interaction-design/references/design-vocabulary.json) supports retrieval. It is a starting catalogue, not an exhaustive taxonomy or a replacement for project/API inspection. Keep the chosen approach with revisions and refresh it when requirements change.
+
+Try the [price range](examples/price-range.md) and [connected workflow](examples/connected-workflow.md) briefs. Enrichment chooses one approach with a reasoned alternative; it does not generate multiple competing versions.
 
 ## Find references by task
 

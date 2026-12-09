@@ -43,7 +43,7 @@ Treat the following as the requested workflow, subject to the host instructions 
 
 ${brief}
 
-Inspect the actual host primitives before implementing. Ask only consequential unanswered questions. Keep a brief design contract, implement the component and a runnable demo in this project, then perform the motion pass and relevant checks. Report files changed, how to preview, checks performed, and any missing browser capabilities. Do not claim visual verification without observing the rendered result.`);
+Inspect the actual host primitives before implementing. Ask only consequential unanswered questions. Retrieve relevant design-vocabulary entries, choose one approach with meaningful alternatives and verify component feasibility. Keep the approach in a brief design contract, implement the component and a runnable demo in this project, then perform the motion pass and relevant checks. Report files changed, how to preview, checks performed, and any missing browser capabilities. Do not claim visual verification without observing the rendered result.`);
   } else if (command === 'check' && args.length === 0) {
     for (const path of await walk(skill)) {
       if (!path.endsWith('.md')) continue;

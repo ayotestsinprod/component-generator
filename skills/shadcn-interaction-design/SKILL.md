@@ -21,6 +21,10 @@ For a supplied URL, use [public-web.md](references/public-web.md). Distinguish r
 
 Use [primitive-reuse.md](references/primitive-reuse.md) to discover existing controls and compositions. Verify actual APIs before using them. Search broadly enough to find a table, command menu, editor, calendar, tree or queue when appropriate; do not default to cards and dialogs. Custom layout, domain graphics and new compositions remain legitimate.
 
+## Enrich the brief before code
+
+Follow [design-enrichment.md](references/design-enrichment.md) and retrieve relevant entries from the [design vocabulary](references/design-vocabulary.md). Choose one approach with a short rationale, meaningful alternatives, interactions and component feasibility. This pass supplies design terminology the user may not know; it must not invent their requirements. Pass the approach into implementation and keep it with revisions.
+
 ## Choose the composition
 
 Use [composition.md](references/composition.md) and [patterns.md](references/patterns.md) to choose an arrangement from the task's relationships, volume and interaction frequency. For an ambiguous layout, compare plausible alternatives. Do not require multiple designs for an obvious small change.

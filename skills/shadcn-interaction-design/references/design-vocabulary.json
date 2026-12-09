@@ -1,0 +1,913 @@
+{
+  "version": "1.0",
+  "entries": [
+    {
+      "id": "range-slider",
+      "name": "Range slider",
+      "layer": "control",
+      "keywords": [
+        "price",
+        "budget",
+        "range",
+        "minimum",
+        "maximum",
+        "slider",
+        "cost",
+        "filter",
+        "amount"
+      ],
+      "definition": "Two handles select the lower and upper bounds of a numeric interval.",
+      "useWhen": "Use for quick exploration of a bounded numeric range; pair it with exact inputs when users need precision.",
+      "avoidWhen": "Avoid when choices are named categories, limits are unbounded, or precision is the only task. Do not conflate a two-ended interval with a single maximum budget.",
+      "variants": [
+        "Dual-thumb range",
+        "Single-thumb maximum",
+        "Range plus numeric inputs"
+      ],
+      "alternatives": [
+        "Two numeric fields for exact entry",
+        "Preset radio options for a small set of meaningful ranges"
+      ],
+      "interaction": [
+        "Keep minimum at or below maximum; clamp or reject invalid input explicitly.",
+        "Label both thumbs distinctly; preserve keyboard step/Home/End behaviour and stable focus.",
+        "Keep typed input and drag values synchronized; use onValueCommit for expensive work, not every pointer event."
+      ],
+      "motion": "Keep the thumb tracking the pointer immediately. Animate secondary feedback only; elasticity must not make the selected amount ambiguous.",
+      "modules": [
+        "slider",
+        "input",
+        "label"
+      ],
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/"
+    },
+    {
+      "id": "numeric-input",
+      "name": "Numeric input and stepper",
+      "layer": "control",
+      "keywords": [
+        "number",
+        "quantity",
+        "price",
+        "amount",
+        "precise",
+        "increment",
+        "stepper"
+      ],
+      "definition": "A labelled numeric field, optionally with increment/decrement controls.",
+      "useWhen": "Use when exact values, units, bounds or repeatable increments matter.",
+      "avoidWhen": "Avoid for identifiers such as postcodes or account numbers; numerical appearance does not make something a quantity.",
+      "variants": [
+        "Direct input",
+        "Stepper",
+        "Prefix/suffix unit"
+      ],
+      "alternatives": [
+        "Slider for exploration",
+        "Select/radio for a few permitted quantities"
+      ],
+      "interaction": [
+        "Allow temporary editing states such as an empty field; validate on commit without silently changing intent.",
+        "Expose unit, bounds and error; ensure keyboard entry works."
+      ],
+      "motion": "Value changes should be immediate; optional feedback must not move focus.",
+      "modules": [
+        "input",
+        "button",
+        "label"
+      ],
+      "source": "https://ui.shadcn.com/docs/components"
+    },
+    {
+      "id": "discrete-selection",
+      "name": "Discrete selection",
+      "layer": "control",
+      "keywords": [
+        "choose",
+        "option",
+        "preset",
+        "tier",
+        "frequency",
+        "mode",
+        "radio",
+        "segmented"
+      ],
+      "definition": "A small set of labelled choices where selection determines a value or mode.",
+      "useWhen": "Use when all options are meaningful and seeing them together helps compare.",
+      "avoidWhen": "Avoid for dozens of options or when each item is actually navigation to a different document.",
+      "variants": [
+        "Single selection",
+        "Multiple toggles",
+        "Segmented mode switch"
+      ],
+      "alternatives": [
+        "Select for longer option lists",
+        "Tabs for switching related content panels"
+      ],
+      "interaction": [
+        "Make single versus multiple selection explicit.",
+        "Keep selected state persistent and keyboard operable; do not confuse toggles with one-shot commands."
+      ],
+      "motion": "A small selection-indicator transition may clarify changes; avoid delayed selection.",
+      "modules": [
+        "toggle-group",
+        "toggle"
+      ],
+      "source": "https://ui.shadcn.com/docs/components"
+    },
+    {
+      "id": "search-selection",
+      "name": "Searchable selection / combobox",
+      "layer": "control",
+      "keywords": [
+        "search",
+        "find",
+        "select",
+        "picker",
+        "lookup",
+        "filter",
+        "options"
+      ],
+      "definition": "A query field with selectable matching options.",
+      "useWhen": "Use when users recognize the desired item but the list is too long to scan.",
+      "avoidWhen": "Avoid when users must compare many attributes simultaneously; a result table may be better.",
+      "variants": [
+        "Single selection",
+        "Multi-selection",
+        "Async results"
+      ],
+      "alternatives": [
+        "Select for short lists",
+        "Command menu for actions",
+        "Search-results page for rich comparison"
+      ],
+      "interaction": [
+        "Define matching and empty results; retain the query after temporary dismissal when useful.",
+        "Support arrow navigation, Enter, Escape and labels; async results must not announce stale data."
+      ],
+      "motion": "Keep typing responsive; animate the popup using existing primitive behaviour.",
+      "modules": [
+        "command",
+        "popover",
+        "button"
+      ],
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
+    },
+    {
+      "id": "command-menu",
+      "name": "Command menu",
+      "layer": "control",
+      "keywords": [
+        "command",
+        "shortcut",
+        "search",
+        "action",
+        "launcher"
+      ],
+      "definition": "A searchable collection of actions or destinations.",
+      "useWhen": "Use for broad command discovery and fast keyboard access.",
+      "avoidWhen": "Avoid as the only discoverable route to essential actions for novices.",
+      "variants": [
+        "Inline palette",
+        "Dialog palette",
+        "Grouped actions"
+      ],
+      "alternatives": [
+        "Visible toolbar for frequent actions",
+        "Combobox when choosing a field value"
+      ],
+      "interaction": [
+        "Group commands meaningfully, explain disabled actions and preserve keyboard navigation.",
+        "Dismiss after the command commits; distinguish navigation from destructive actions."
+      ],
+      "motion": "Use existing dialog transitions; no delay before accepting keystrokes.",
+      "modules": [
+        "command",
+        "dialog"
+      ],
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+    },
+    {
+      "id": "action-button",
+      "name": "Action button",
+      "layer": "control",
+      "keywords": [
+        "button",
+        "submit",
+        "save",
+        "apply",
+        "run",
+        "action"
+      ],
+      "definition": "A control that executes an action rather than navigating to a resource.",
+      "useWhen": "Use for a clear operation with an understandable result.",
+      "avoidWhen": "Avoid using a button for normal navigation or a link for an in-place action.",
+      "variants": [
+        "Primary",
+        "Secondary",
+        "Destructive",
+        "Icon with accessible name",
+        "Busy state"
+      ],
+      "alternatives": [
+        "Link for navigation",
+        "Toggle for persistent on/off state"
+      ],
+      "interaction": [
+        "Use verb labels; prevent duplicate submissions while preserving understandable busy feedback.",
+        "Keep destructive intent clear and maintain focus after completion."
+      ],
+      "motion": "Press feedback may acknowledge action; do not delay the action to finish animation.",
+      "modules": [
+        "button"
+      ],
+      "source": "https://ui.shadcn.com/docs/components"
+    },
+    {
+      "id": "button-group",
+      "name": "Button group and split button",
+      "layer": "composition",
+      "keywords": [
+        "button group",
+        "split button",
+        "export",
+        "save as",
+        "actions",
+        "default action"
+      ],
+      "definition": "A grouping of related actions; a split button pairs a default action with a separate alternatives menu.",
+      "useWhen": "Use a split button when one action is clearly the common default and related variants exist. Use an ordinary group for equally visible related actions.",
+      "avoidWhen": "Avoid hiding critical equally likely choices behind the split menu or combining unrelated commands.",
+      "variants": [
+        "Adjacent action group",
+        "Primary action plus menu trigger",
+        "Icon-and-label pair"
+      ],
+      "alternatives": [
+        "Single button for one action",
+        "Menu-only button when no default exists",
+        "Toggle group for selected modes"
+      ],
+      "interaction": [
+        "Label the primary action and menu trigger independently.",
+        "Opening the menu must not execute the primary action; preserve menu keyboard and focus semantics."
+      ],
+      "motion": "Use the menu primitive transition; keep the primary action immediate.",
+      "modules": [
+        "button",
+        "dropdown-menu"
+      ],
+      "source": "https://ui.shadcn.com/docs/components"
+    },
+    {
+      "id": "floating-action",
+      "name": "Floating action button",
+      "layer": "composition",
+      "keywords": [
+        "floating",
+        "create",
+        "add",
+        "primary action",
+        "canvas"
+      ],
+      "definition": "A prominent action anchored above content, often near a viewport edge.",
+      "useWhen": "Use for one frequent creation action that must remain reachable in a large canvas or scrolling view.",
+      "avoidWhen": "Avoid in dense desktop toolbars, for several competing primary actions, or where it obscures content or mobile controls.",
+      "variants": [
+        "Icon-only with accessible label",
+        "Extended labelled action"
+      ],
+      "alternatives": [
+        "Sticky toolbar",
+        "Ordinary primary button in context"
+      ],
+      "interaction": [
+        "Keep placement stable with safe-area spacing and visible focus.",
+        "Provide an accessible name and test overlap at narrow widths."
+      ],
+      "motion": "Subtle appearance can explain availability; avoid persistent bouncing.",
+      "modules": [
+        "button"
+      ],
+      "source": "https://m3.material.io/components/floating-action-button/overview"
+    },
+    {
+      "id": "switch-checkbox",
+      "name": "Switch versus checkbox",
+      "layer": "control",
+      "keywords": [
+        "toggle",
+        "enable",
+        "setting",
+        "checkbox",
+        "consent",
+        "multiple"
+      ],
+      "definition": "A switch changes an on/off setting; a checkbox selects an item or records a boolean in a form.",
+      "useWhen": "Use a switch for an immediately applied setting; a checkbox for selection or a change committed with a form.",
+      "avoidWhen": "Avoid ambiguous save semantics or a switch whose off state cannot be understood.",
+      "variants": [
+        "Immediate switch",
+        "Form checkbox",
+        "Indeterminate selection checkbox"
+      ],
+      "alternatives": [
+        "Radio/segmented control for named alternatives",
+        "Button for a one-time operation"
+      ],
+      "interaction": [
+        "Associate a persistent label, expose checked/indeterminate state and preserve keyboard input.",
+        "Report failed persistence honestly; do not leave a successful-looking state after rejection."
+      ],
+      "motion": "Use primitive state feedback; meaningful state must not depend on motion.",
+      "modules": [
+        "switch",
+        "checkbox",
+        "label"
+      ],
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "layer": "navigation",
+      "keywords": [
+        "tabs",
+        "panel",
+        "view",
+        "section",
+        "mode"
+      ],
+      "definition": "A compact switch between related content panels in one context.",
+      "useWhen": "Use when panels are peers and only one needs to be visible at a time.",
+      "avoidWhen": "Avoid when comparing panels side by side is essential or when each item should be a navigable page.",
+      "variants": [
+        "Automatic activation",
+        "Manual activation",
+        "Vertical tabs"
+      ],
+      "alternatives": [
+        "Navigation links for locations",
+        "Resizable panels for comparison",
+        "Accordion for stacked disclosure"
+      ],
+      "interaction": [
+        "Preserve tab/tabpanel relationships and arrow-key navigation.",
+        "Use manual activation if switching is expensive; avoid destroying unsaved edits on panel change."
+      ],
+      "motion": "Keep focus stable; avoid unnecessary large panel slides during frequent switching.",
+      "modules": [
+        "tabs"
+      ],
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion and inline disclosure",
+      "layer": "control",
+      "keywords": [
+        "accordion",
+        "expand",
+        "details",
+        "sections",
+        "disclosure"
+      ],
+      "definition": "A labelled trigger reveals a section without leaving its context.",
+      "useWhen": "Use for optional details that are not needed simultaneously.",
+      "avoidWhen": "Avoid hiding required instructions or information people repeatedly compare.",
+      "variants": [
+        "One section open",
+        "Multiple sections open",
+        "Single inline disclosure"
+      ],
+      "alternatives": [
+        "Persistent details",
+        "Tabs for peer views",
+        "Popover for short anchored inspection"
+      ],
+      "interaction": [
+        "Expose expanded state; keep trigger keyboard operable.",
+        "Preserve user expansion choices during unrelated updates."
+      ],
+      "motion": "Height transitions should not obscure focus or make long content slow to access.",
+      "modules": [
+        "accordion"
+      ],
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/"
+    },
+    {
+      "id": "local-inspection",
+      "name": "Popover and hover preview",
+      "layer": "control",
+      "keywords": [
+        "inspect",
+        "preview",
+        "reference",
+        "citation",
+        "evidence",
+        "popover",
+        "hover"
+      ],
+      "definition": "An anchored surface provides context about a nearby item.",
+      "useWhen": "Use a popover for short local inspection; hover/focus preview for optional supplementary context.",
+      "avoidWhen": "Avoid hover-only essential information, long sustained editing, or comparisons that require multiple details to stay open.",
+      "variants": [
+        "Click-to-inspect popover",
+        "Noninteractive hover preview",
+        "Inline citation with source link"
+      ],
+      "alternatives": [
+        "Inline expansion",
+        "Persistent detail panel",
+        "Dialog for a focused editing task"
+      ],
+      "interaction": [
+        "Support click and keyboard access; hover preview must also work on focus where appropriate.",
+        "Keep source links explicit and label their destination; interactive links belong in a suitable interactive surface, not a tooltip."
+      ],
+      "motion": "Preserve primitive dismissal and collision behaviour; optional previews should not chase the pointer.",
+      "modules": [
+        "popover",
+        "button"
+      ],
+      "source": "https://ui.shadcn.com/docs/ai-elements"
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "layer": "control",
+      "keywords": [
+        "tooltip",
+        "hint",
+        "icon",
+        "label",
+        "hover"
+      ],
+      "definition": "A brief noninteractive explanation of a control.",
+      "useWhen": "Use for supplemental labels or short hints where the core task still works without it.",
+      "avoidWhen": "Avoid interactive links, required errors, source comparison or instructions available only on hover.",
+      "variants": [
+        "Text hint",
+        "Keyboard shortcut hint"
+      ],
+      "alternatives": [
+        "Visible label for essential meaning",
+        "Popover for interactive content"
+      ],
+      "interaction": [
+        "Expose hover and focus consistently; preserve dismiss behaviour.",
+        "Keep accessible names independently meaningful."
+      ],
+      "motion": "Use the host delay and transition; do not make frequently used controls wait.",
+      "modules": [
+        "tooltip"
+      ],
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/"
+    },
+    {
+      "id": "focused-editor",
+      "name": "Dialog versus persistent editor",
+      "layer": "composition",
+      "keywords": [
+        "edit",
+        "draft",
+        "dialog",
+        "modal",
+        "panel",
+        "write",
+        "form"
+      ],
+      "definition": "A focused surface supports editing or a consequential decision; persistence depends on the task.",
+      "useWhen": "Use a dialog for bounded work that benefits from focus. Use a persistent panel for long-lived editing or continuous comparison with the main view.",
+      "avoidWhen": "Avoid turning every small action into a modal or dismissing drafts during unrelated updates.",
+      "variants": [
+        "Modal dialog",
+        "Inline editor",
+        "Persistent side-by-side panel"
+      ],
+      "alternatives": [
+        "Popover for small local edits",
+        "Dedicated page for substantial authoring"
+      ],
+      "interaction": [
+        "Label the dialog and describe its purpose; restore focus on close.",
+        "Preserve draft state appropriately; distinguish saving, discarding and sending."
+      ],
+      "motion": "Keep primitive entry/exit behaviour; avoid double animations.",
+      "modules": [
+        "dialog",
+        "textarea",
+        "input",
+        "button"
+      ],
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+    },
+    {
+      "id": "data-table",
+      "name": "Table and bulk actions",
+      "layer": "composition",
+      "keywords": [
+        "table",
+        "records",
+        "inventory",
+        "compare",
+        "columns",
+        "bulk",
+        "sort"
+      ],
+      "definition": "Aligned rows and columns support comparing records across shared attributes.",
+      "useWhen": "Use for repeated structured records, sorting/filtering and multi-record operations.",
+      "avoidWhen": "Avoid for unrelated objects with inconsistent attributes or primarily spatial relationships.",
+      "variants": [
+        "Read-only table",
+        "Selectable table with bulk toolbar",
+        "Inline editable cells"
+      ],
+      "alternatives": [
+        "List for simple records",
+        "Cards for heterogeneous objects",
+        "Chart for quantitative patterns"
+      ],
+      "interaction": [
+        "Define whether selection spans filtered pages; keep bulk action scope visible.",
+        "Use semantic table markup; add grid keyboard behaviour only when implementing a true interactive grid."
+      ],
+      "motion": "Keep row identity stable; subtle feedback may indicate updates without shifting the target.",
+      "modules": [
+        "table",
+        "checkbox",
+        "dropdown-menu",
+        "button"
+      ],
+      "source": "https://ui.shadcn.com/docs/components"
+    },
+    {
+      "id": "master-detail",
+      "name": "Master\u2013detail composition",
+      "layer": "composition",
+      "keywords": [
+        "list",
+        "detail",
+        "inspect",
+        "compare",
+        "inbox",
+        "records",
+        "persistent"
+      ],
+      "definition": "A collection and a persistent detail area share one view.",
+      "useWhen": "Use when users repeatedly inspect items and need collection context.",
+      "avoidWhen": "Avoid for a single item or when the available width makes both panels unreadable.",
+      "variants": [
+        "Side-by-side list/detail",
+        "Stacked narrow layout",
+        "Detail with next/previous navigation"
+      ],
+      "alternatives": [
+        "Popover for occasional inspection",
+        "Dedicated item page",
+        "Table for simultaneous comparison"
+      ],
+      "interaction": [
+        "Keep selection and keyboard focus distinct; preserve scroll position.",
+        "At narrow widths provide a clear way back to the collection and retain the selected item."
+      ],
+      "motion": "A restrained detail change can orient users; keep navigation and inputs stable.",
+      "modules": [
+        "button",
+        "separator"
+      ],
+      "source": "https://ui.shadcn.com/docs/components"
+    },
+    {
+      "id": "connected-workflow",
+      "name": "Connected workflow / node-link diagram",
+      "layer": "composition",
+      "keywords": [
+        "workflow",
+        "connected",
+        "dependency",
+        "branch",
+        "parallel",
+        "join",
+        "handoff",
+        "agent",
+        "pipeline",
+        "graph"
+      ],
+      "definition": "Nodes represent steps or actors; connectors represent explicit dependencies or transfers.",
+      "useWhen": "Use when branching, merging, provenance or handoffs are necessary to understand the work.",
+      "avoidWhen": "Avoid for independent items with no relationships, long simple lists, or connections added only as decoration.",
+      "variants": [
+        "Sequential pipeline",
+        "Parallel branches with a join",
+        "Actor-to-tool graph"
+      ],
+      "alternatives": [
+        "Timeline for chronology",
+        "Swimlanes for ownership",
+        "List/queue for independent work"
+      ],
+      "interaction": [
+        "Represent actual dependency edges; a join cannot complete before required inputs.",
+        "Offer focusable node inspection and a textual relationship summary; connectors should not be the only source of meaning.",
+        "Keep node status separate from selection; scoped retry must not erase successful branches."
+      ],
+      "motion": "Animate state changes or active edges only when helpful; never let an animation completion advance the workflow.",
+      "modules": [
+        "card",
+        "button",
+        "badge",
+        "popover",
+        "progress"
+      ],
+      "source": "https://ui.shadcn.com/docs/ai-elements"
+    },
+    {
+      "id": "swimlanes",
+      "name": "Swimlanes",
+      "layer": "composition",
+      "keywords": [
+        "owner",
+        "ownership",
+        "handoff",
+        "lanes",
+        "team",
+        "responsibility"
+      ],
+      "definition": "Parallel lanes group work by owner, role or system.",
+      "useWhen": "Use when responsibility and transfer between actors matter more than arbitrary visual ordering.",
+      "avoidWhen": "Avoid adding lanes for every trivial operation or suggesting that lane position itself establishes dependency.",
+      "variants": [
+        "Actor lanes",
+        "System lanes",
+        "Status lanes when explicitly labelled"
+      ],
+      "alternatives": [
+        "Node-link diagram for topology",
+        "Timeline for chronology",
+        "Table for assignments"
+      ],
+      "interaction": [
+        "Label lanes; expose handoff source and destination in text.",
+        "Preserve readable order on mobile and keyboard access to each item."
+      ],
+      "motion": "A transfer transition may explain ownership change while stable lane labels anchor the view.",
+      "modules": [
+        "card",
+        "button",
+        "badge"
+      ],
+      "source": "https://ui.shadcn.com/docs/ai-elements"
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline and activity log",
+      "layer": "composition",
+      "keywords": [
+        "timeline",
+        "history",
+        "events",
+        "log",
+        "chronology",
+        "audit"
+      ],
+      "definition": "An ordered record of events, with timestamps when meaningful.",
+      "useWhen": "Use to answer what happened and in what order.",
+      "avoidWhen": "Avoid implying causality from chronology or using a log instead of a visible current task.",
+      "variants": [
+        "Simple activity list",
+        "Grouped run trace",
+        "Expandable event details"
+      ],
+      "alternatives": [
+        "Node-link for dependencies",
+        "Queue for outstanding work",
+        "Status summary for the current state"
+      ],
+      "interaction": [
+        "Preserve event order and time zones; distinguish pending activity from completed facts.",
+        "Do not steal scroll from users inspecting earlier events."
+      ],
+      "motion": "New-event feedback should be restrained; avoid replaying the entire history.",
+      "modules": [
+        "accordion",
+        "badge",
+        "button"
+      ],
+      "source": "https://ui.shadcn.com/docs/ai-elements"
+    },
+    {
+      "id": "queue",
+      "name": "Queue and task list",
+      "layer": "composition",
+      "keywords": [
+        "queue",
+        "jobs",
+        "retry",
+        "tasks",
+        "pending",
+        "cancel",
+        "run"
+      ],
+      "definition": "A collection of work items with individual lifecycle and controls.",
+      "useWhen": "Use when multiple items can wait, run, fail or complete independently.",
+      "avoidWhen": "Avoid a connected pipeline when items have no dependency. Do not invent one global progress value without a meaningful denominator.",
+      "variants": [
+        "FIFO queue",
+        "Priority queue",
+        "Concurrent job list"
+      ],
+      "alternatives": [
+        "Workflow graph for dependent work",
+        "Timeline for history"
+      ],
+      "interaction": [
+        "Scope cancellation and retry; keep partial results and item identity.",
+        "Distinguish queued from running and failed from cancelled."
+      ],
+      "motion": "A completed item may move only with clear continuity; maintain focus when rows leave.",
+      "modules": [
+        "progress",
+        "badge",
+        "button",
+        "dropdown-menu"
+      ],
+      "source": "https://ui.shadcn.com/docs/ai-elements"
+    },
+    {
+      "id": "progress-feedback",
+      "name": "Progress and loading feedback",
+      "layer": "feedback",
+      "keywords": [
+        "progress",
+        "loading",
+        "wait",
+        "processing",
+        "percent",
+        "skeleton",
+        "empty"
+      ],
+      "definition": "Feedback communicates known progress, indeterminate work or missing content.",
+      "useWhen": "Use determinate progress when a truthful total exists; indeterminate feedback when it does not.",
+      "avoidWhen": "Avoid fabricated percentages or shimmering content that has actually failed.",
+      "variants": [
+        "Determinate bar",
+        "Indeterminate indicator",
+        "Skeleton",
+        "Empty/error state"
+      ],
+      "alternatives": [
+        "Status text for brief work",
+        "Step list for meaningful stages"
+      ],
+      "interaction": [
+        "Expose status without excessive announcements; provide recovery or cancellation where supported.",
+        "Do not label a failed or overridden result as success."
+      ],
+      "motion": "Motion may signal active work; reduced motion must retain understandable status.",
+      "modules": [
+        "progress",
+        "badge"
+      ],
+      "source": "https://ui.shadcn.com/docs/components"
+    },
+    {
+      "id": "detents",
+      "name": "Detents and snapping",
+      "layer": "interaction",
+      "keywords": [
+        "detent",
+        "snap",
+        "increment",
+        "tick",
+        "threshold",
+        "preset",
+        "slider"
+      ],
+      "definition": "A control settles at meaningful increments or anchor values.",
+      "useWhen": "Use when actual permitted values or meaningful thresholds justify snapping.",
+      "avoidWhen": "Avoid invented price tiers, hidden value changes, or sticky snapping that prevents valid fine adjustments.",
+      "variants": [
+        "Fixed steps",
+        "Labelled thresholds",
+        "Optional snap points"
+      ],
+      "alternatives": [
+        "Continuous input for exploration",
+        "Explicit presets alongside exact entry"
+      ],
+      "interaction": [
+        "Make step size and anchors understandable; ensure keyboard and typed values use the same rules.",
+        "Visual tick marks are not detents unless selection actually snaps."
+      ],
+      "motion": "A brief settle may communicate snapping; never allow animation to change the committed value.",
+      "modules": [
+        "slider",
+        "input"
+      ],
+      "source": "https://www.radix-ui.com/primitives/docs/components/slider"
+    },
+    {
+      "id": "elastic-feedback",
+      "name": "Elastic resistance and spring feedback",
+      "layer": "motion",
+      "keywords": [
+        "elastic",
+        "spring",
+        "rubber",
+        "resistance",
+        "drag",
+        "playful"
+      ],
+      "definition": "Visual resistance or spring-like feedback gives a direct-manipulation control a physical feel.",
+      "useWhen": "Consider for low-frequency exploratory dragging when the product tone supports it and bounds remain clear.",
+      "avoidWhen": "Avoid on precise financial entry, high-frequency keyboard actions or when overshoot could imply an invalid selected value. Do not add it solely because a slider exists.",
+      "variants": [
+        "Bounded visual resistance",
+        "Release spring",
+        "Gentle press response"
+      ],
+      "alternatives": [
+        "Immediate bounded tracking",
+        "Small opacity/colour feedback",
+        "No animation"
+      ],
+      "interaction": [
+        "Keep real values clamped and pointer tracking responsive; do not silently introduce a new input rule.",
+        "Retarget or cancel on interruption; provide reduced-motion equivalence."
+      ],
+      "motion": "Consult the installed Emil companion for implementation judgement. Animate presentation, not the authoritative value.",
+      "modules": [],
+      "source": "https://github.com/emilkowalski/skills"
+    },
+    {
+      "id": "disclosure",
+      "name": "Progressive disclosure",
+      "layer": "interaction",
+      "keywords": [
+        "disclosure",
+        "details",
+        "inspect",
+        "complexity",
+        "expand"
+      ],
+      "definition": "Reveal secondary information at the point where it becomes useful.",
+      "useWhen": "Use to reduce distraction while keeping the main action understandable.",
+      "avoidWhen": "Avoid hiding required context, repeated comparisons or essential actions behind several layers.",
+      "variants": [
+        "Inline expansion",
+        "Anchored inspection",
+        "Persistent detail on selection"
+      ],
+      "alternatives": [
+        "Always-visible detail for frequent comparison",
+        "Separate view for substantial work"
+      ],
+      "interaction": [
+        "Make the trigger discoverable and labelled; preserve opened context during unrelated changes.",
+        "Choose hover, focus and click deliberately rather than making every interaction hover-only."
+      ],
+      "motion": "Disclosure motion should preserve continuity without slowing repeated work.",
+      "modules": [
+        "accordion",
+        "popover"
+      ],
+      "source": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
+    },
+    {
+      "id": "inline-citation",
+      "name": "Inline citation and source link",
+      "layer": "interaction",
+      "keywords": [
+        "citation",
+        "source",
+        "reference",
+        "footnote",
+        "evidence",
+        "link"
+      ],
+      "definition": "A reference marker attaches a claim to a source that can be inspected or opened.",
+      "useWhen": "Use where the relationship between a particular claim and its evidence matters.",
+      "avoidWhen": "Avoid source badges that imply verification without supporting evidence, or links hidden in a noninteractive tooltip.",
+      "variants": [
+        "Inline marker with popover",
+        "Direct labelled link",
+        "Source list for a whole artifact"
+      ],
+      "alternatives": [
+        "Plain link for navigation",
+        "Evidence comparison for conflicting claims"
+      ],
+      "interaction": [
+        "Keep the marker keyboard accessible and expose source title/context.",
+        "Distinguish inspecting a preview from navigating to the original; retain provenance."
+      ],
+      "motion": "Use restrained anchored disclosure; no decorative motion implying certainty.",
+      "modules": [
+        "popover",
+        "button"
+      ],
+      "source": "https://ui.shadcn.com/docs/ai-elements"
+    }
+  ]
+}
