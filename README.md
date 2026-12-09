@@ -6,25 +6,27 @@ The skill handles the design decisions between “make this workflow” and “w
 
 **Version 0.1.0.** This is a skill package, not a hosted app or a new component library. The terminal helper prepares prompts and installs files; your chosen coding agent performs generation. No playground frontend, shared API key or provider SDK is required. A browser is still needed to inspect rendered references and visually verify the output.
 
-## Start in five minutes
+## Install with one command
+
+Run this from your React project:
 
 ```sh
-git clone https://github.com/ayotestsinprod/component-generator.git
-cd component-generator
-node bin/component-generator.mjs check
-node bin/component-generator.mjs prompt examples/evidence-resolver.md /absolute/path/to/your-react-project
+npx skills@latest add ayotestsinprod/component-generator
 ```
 
-Node 20+ is needed only for the optional helper. No `npm install` is needed. Copy the printed prompt into your authenticated coding agent running in the target project. It will read this local skill and the relevant supporting files. Keep the clone accessible to that agent; remote agents need their own copy.
-
-For repeated use, copy the complete skill directory into your tool's skills location. The helper refuses to overwrite an existing installation:
+Choose your coding agent when prompted. To select this skill explicitly:
 
 ```sh
-# Example: Claude Code project installation
-node bin/component-generator.mjs install /absolute/path/to/your-project/.claude/skills
+npx skills@latest add ayotestsinprod/component-generator --skill shadcn-interaction-design
 ```
 
-Then ask: “Use shadcn-interaction-design to build the workflow in my brief.” See [tool setup](docs/tool-setup.md) for Codex, Claude Code, Gemini CLI and other hosts.
+Then ask your agent:
+
+> Use shadcn-interaction-design to build a compact evidence disagreement resolver for my project.
+
+The [skills installer](https://github.com/vercel-labs/skills) downloads the skill and supporting references directly from GitHub. You do not need to clone this repository or run our helper. Follow the installer's current Node.js requirements. Project installation is the default; add `-g` if you want a personal installation across projects. Restart or refresh your agent if it does not discover the new skill immediately.
+
+See [tool setup](docs/tool-setup.md) for agent-specific details, or the [CLI walkthrough](docs/cli-workflow.md) for the optional brief helper and manual workflow. This repository is the skill source; `skills` is the npm-distributed installer. No separate npm publication of this repository is required for this command.
 
 ## What goes in a brief?
 

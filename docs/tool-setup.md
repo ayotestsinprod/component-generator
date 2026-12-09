@@ -1,10 +1,16 @@
 # Tool setup
 
-The portable unit is the whole `skills/shadcn-interaction-design/` folder, not only SKILL.md. Relative references must remain intact. The simplest host-neutral method is to clone this repository into an accessible workspace and ask the agent to read that entry point before implementing your brief.
+The portable unit is the whole `skills/shadcn-interaction-design/` folder, not only SKILL.md. Relative references must remain intact. Install from your project with:
+
+```sh
+npx skills@latest add ayotestsinprod/component-generator
+```
+
+Select your agent when prompted. The installer handles the supported agent directories. You can also clone the repository and point an agent at SKILL.md manually.
 
 ## Claude Code
 
-Copy the folder to your project's `.claude/skills/` using the helper in the README. Start or refresh your Claude Code session and invoke `/shadcn-interaction-design` with the workflow. Follow the host's normal permission and authentication setup. [Official skills documentation](https://code.claude.com/docs/en/skills).
+Use the one-command installer above and select Claude Code, or copy the folder to your project's `.claude/skills/`. Start or refresh your Claude Code session and invoke `/shadcn-interaction-design` with the workflow. Follow the host's normal permission and authentication setup. [Official skills documentation](https://code.claude.com/docs/en/skills).
 
 ## OpenAI / Codex
 

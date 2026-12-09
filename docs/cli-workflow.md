@@ -1,10 +1,19 @@
 # A terminal-first workflow
 
+For the simplest setup, run `npx skills@latest add ayotestsinprod/component-generator` from your project and then describe the workflow directly to your coding agent. The clone-and-helper path below is optional.
+
 ## 1. Choose a receiving project
 
 Use an existing React project with shadcn configured, a lockfile and a working preview. Keep a clean commit or working copy for comparison. The skill can help establish a foundation for a new project, but the CLI helper deliberately does not choose a framework or install dependencies.
 
 ## 2. Prepare a brief
+
+To use the optional brief helper, clone this repository first:
+
+```sh
+git clone https://github.com/ayotestsinprod/component-generator.git
+cd component-generator
+```
 
 Edit one of the examples. Then, from this repository:
 
