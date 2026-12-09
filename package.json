@@ -1,0 +1,18 @@
+{
+  "name": "@ayotestsinprod/component-generator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable shadcn interaction design skill and CLI brief helper",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "component-generator": "bin/component-generator.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/component-generator.mjs check"
+  },
+  "license": "MIT"
+}

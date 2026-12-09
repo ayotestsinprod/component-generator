@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/emilkowalski/skills",
+  "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+  "retrieved": "2026-12-09",
+  "license": "MIT",
+  "files": {
+    "skills/animate/SKILL.md": "4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585",
+    "skills/animate/RECIPES.md": "129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
+    "skills/review-animations/SKILL.md": "9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188",
+    "skills/review-animations/STANDARDS.md": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e",
+    "skills/pick-ui-library/SKILL.md": "23dbdc242132eda133f2fc960267010b326de32351f2b571b8d7de98e396a60d",
+    "skills/choreograph/SKILL.md": "0a6802bb2fd5a3993842d48332b8ab56ae5bab369ffa8700f85f6fcff56b8478",
+    "skills/choreograph/RECIPES.md": "c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
+    "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b"
+  }
+}

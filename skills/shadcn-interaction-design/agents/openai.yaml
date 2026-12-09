@@ -1,0 +1,4 @@
+interface:
+  display_name: "shadcn Interaction Design"
+  short_description: "Compose stateful components with deliberate disclosure"
+  default_prompt: "Use $shadcn-interaction-design to design and build a reusable component for this workflow, with a state contract and a reviewed preview."
